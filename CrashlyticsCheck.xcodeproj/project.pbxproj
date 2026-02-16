@@ -7,47 +7,45 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0F27330E738833884ACE6F98 /* Pods_CrashlyticsCheck.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7DC87951A241A5A565C1DEB2 /* Pods_CrashlyticsCheck.framework */; };
 		3B630B52815FAD17ABD91F93 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 20E51725ACB7CE8A81F6FEA6 /* GoogleService-Info.plist */; };
 		53935856EC2D46357DC55C52 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D8DC7FEED10F5FAE0EBFA02F /* Assets.xcassets */; };
 		65C899B8DE8222F12E157E93 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E296E83FB28381107CF6A /* ContentView.swift */; };
 		7A7433331259E6E8A4F3E0B1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD7160C58C049FF56B01624 /* AppDelegate.swift */; };
+		86F883EFC74DEE50FEB14088 /* HeavyComputationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C4F48FF60CDC8FC0C984B8A /* HeavyComputationView.swift */; };
+		BE419C86F54EC17BD9D3AD8A /* NetworkTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F794777F28F14FDB154A2879 /* NetworkTestView.swift */; };
 		D5822A7F30BA8C4D234E10FD /* CrashlyticsCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3730EDEFE22C6A986A55373 /* CrashlyticsCheckApp.swift */; };
-		E939D54646C02199E21E8643 /* Pods_CrashlyticsCheck.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B9BCE6D88E1C6654D1AA7C8D /* Pods_CrashlyticsCheck.framework */; };
+		E07B7A6B9C99388902DB01E9 /* ImageLoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF778304E5B55EF423E0B0CE /* ImageLoadingView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		03A23BD8FE080B6E36337983 /* Pods-CrashlyticsCheck.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CrashlyticsCheck.debug.xcconfig"; path = "Target Support Files/Pods-CrashlyticsCheck/Pods-CrashlyticsCheck.debug.xcconfig"; sourceTree = "<group>"; };
+		1B7FB12E69833CE247DF5268 /* Pods-CrashlyticsCheck.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CrashlyticsCheck.release.xcconfig"; path = "Target Support Files/Pods-CrashlyticsCheck/Pods-CrashlyticsCheck.release.xcconfig"; sourceTree = "<group>"; };
 		20E51725ACB7CE8A81F6FEA6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2BD5543FB897AE7B5D410DAE /* CrashlyticsCheck.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CrashlyticsCheck.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3C4F48FF60CDC8FC0C984B8A /* HeavyComputationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeavyComputationView.swift; sourceTree = "<group>"; };
 		7CD7160C58C049FF56B01624 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		7DC87951A241A5A565C1DEB2 /* Pods_CrashlyticsCheck.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_CrashlyticsCheck.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		82043B7DBDB8FA9EC05F546C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		A4F5E992DBC4E9DED8BB83BD /* Pods-CrashlyticsCheck.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CrashlyticsCheck.release.xcconfig"; path = "Target Support Files/Pods-CrashlyticsCheck/Pods-CrashlyticsCheck.release.xcconfig"; sourceTree = "<group>"; };
-		B9BCE6D88E1C6654D1AA7C8D /* Pods_CrashlyticsCheck.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_CrashlyticsCheck.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D8DC7FEED10F5FAE0EBFA02F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DA4523A47A3DDF5FE9F7551D /* Pods-CrashlyticsCheck.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CrashlyticsCheck.debug.xcconfig"; path = "Target Support Files/Pods-CrashlyticsCheck/Pods-CrashlyticsCheck.debug.xcconfig"; sourceTree = "<group>"; };
 		E3730EDEFE22C6A986A55373 /* CrashlyticsCheckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashlyticsCheckApp.swift; sourceTree = "<group>"; };
+		EF778304E5B55EF423E0B0CE /* ImageLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoadingView.swift; sourceTree = "<group>"; };
+		F794777F28F14FDB154A2879 /* NetworkTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkTestView.swift; sourceTree = "<group>"; };
 		FA0E296E83FB28381107CF6A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		C213A4E491C4CABEC01DA275 /* Frameworks */ = {
+		8E61D2619D6FE3DFBF0C2C4E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E939D54646C02199E21E8643 /* Pods_CrashlyticsCheck.framework in Frameworks */,
+				0F27330E738833884ACE6F98 /* Pods_CrashlyticsCheck.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		08D1950F6D779BE34E4A17D4 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				B9BCE6D88E1C6654D1AA7C8D /* Pods_CrashlyticsCheck.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		2782F5B4610607BB1358A3E2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -61,19 +59,17 @@
 			children = (
 				C9CB930B6B07674A63A524C5 /* CrashlyticsCheck */,
 				2782F5B4610607BB1358A3E2 /* Products */,
-				A230C2626823E34EDF21C0B2 /* Pods */,
-				08D1950F6D779BE34E4A17D4 /* Frameworks */,
+				E0C7C3F72725F68DF4D3E522 /* Pods */,
+				C400CB46277738219142C95F /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
-		A230C2626823E34EDF21C0B2 /* Pods */ = {
+		C400CB46277738219142C95F /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				03A23BD8FE080B6E36337983 /* Pods-CrashlyticsCheck.debug.xcconfig */,
-				A4F5E992DBC4E9DED8BB83BD /* Pods-CrashlyticsCheck.release.xcconfig */,
+				7DC87951A241A5A565C1DEB2 /* Pods_CrashlyticsCheck.framework */,
 			);
-			name = Pods;
-			path = Pods;
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		C9CB930B6B07674A63A524C5 /* CrashlyticsCheck */ = {
@@ -84,9 +80,22 @@
 				FA0E296E83FB28381107CF6A /* ContentView.swift */,
 				E3730EDEFE22C6A986A55373 /* CrashlyticsCheckApp.swift */,
 				20E51725ACB7CE8A81F6FEA6 /* GoogleService-Info.plist */,
+				3C4F48FF60CDC8FC0C984B8A /* HeavyComputationView.swift */,
+				EF778304E5B55EF423E0B0CE /* ImageLoadingView.swift */,
 				82043B7DBDB8FA9EC05F546C /* Info.plist */,
+				F794777F28F14FDB154A2879 /* NetworkTestView.swift */,
 			);
 			path = CrashlyticsCheck;
+			sourceTree = "<group>";
+		};
+		E0C7C3F72725F68DF4D3E522 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				DA4523A47A3DDF5FE9F7551D /* Pods-CrashlyticsCheck.debug.xcconfig */,
+				1B7FB12E69833CE247DF5268 /* Pods-CrashlyticsCheck.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -96,11 +105,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7B0452B9361D211719326CB3 /* Build configuration list for PBXNativeTarget "CrashlyticsCheck" */;
 			buildPhases = (
-				B899A56F452BB3207B928953 /* [CP] Check Pods Manifest.lock */,
+				D1028112AB512E293411841F /* [CP] Check Pods Manifest.lock */,
 				3F4DCE203BF72F289E4E0A78 /* Sources */,
 				B47F2392A9A96DF918FD4F17 /* Resources */,
-				C213A4E491C4CABEC01DA275 /* Frameworks */,
-				40246BA7D1D117CA59498EE0 /* [CP] Embed Pods Frameworks */,
+				0226AF30C171936DFB4217FB /* [Firebase] Upload dSYMs */,
+				8E61D2619D6FE3DFBF0C2C4E /* Frameworks */,
+				0E377440CACF6222C130E489 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -153,7 +163,26 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		40246BA7D1D117CA59498EE0 /* [CP] Embed Pods Frameworks */ = {
+		0226AF30C171936DFB4217FB /* [Firebase] Upload dSYMs */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "[Firebase] Upload dSYMs";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/FirebaseCrashlytics/upload-symbols\" --build-phase --validate -gsp \"${SRCROOT}/CrashlyticsCheck/GoogleService-Info.plist\"\n\"${PODS_ROOT}/FirebaseCrashlytics/upload-symbols\" --build-phase -gsp \"${SRCROOT}/CrashlyticsCheck/GoogleService-Info.plist\"\n";
+		};
+		0E377440CACF6222C130E489 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -170,7 +199,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-CrashlyticsCheck/Pods-CrashlyticsCheck-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		B899A56F452BB3207B928953 /* [CP] Check Pods Manifest.lock */ = {
+		D1028112AB512E293411841F /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -202,6 +231,9 @@
 				7A7433331259E6E8A4F3E0B1 /* AppDelegate.swift in Sources */,
 				65C899B8DE8222F12E157E93 /* ContentView.swift in Sources */,
 				D5822A7F30BA8C4D234E10FD /* CrashlyticsCheckApp.swift in Sources */,
+				86F883EFC74DEE50FEB14088 /* HeavyComputationView.swift in Sources */,
+				E07B7A6B9C99388902DB01E9 /* ImageLoadingView.swift in Sources */,
+				BE419C86F54EC17BD9D3AD8A /* NetworkTestView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -273,7 +305,7 @@
 		};
 		761C4ACBBAF4279C83CBF244 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A4F5E992DBC4E9DED8BB83BD /* Pods-CrashlyticsCheck.release.xcconfig */;
+			baseConfigurationReference = 1B7FB12E69833CE247DF5268 /* Pods-CrashlyticsCheck.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -293,7 +325,7 @@
 		};
 		96D4D6DADD2ADE0B9C2CD983 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 03A23BD8FE080B6E36337983 /* Pods-CrashlyticsCheck.debug.xcconfig */;
+			baseConfigurationReference = DA4523A47A3DDF5FE9F7551D /* Pods-CrashlyticsCheck.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";

@@ -11,10 +11,6 @@ struct ContentView: View {
 
     var body: some View {
         VStack(spacing: 24) {
-            Text("Crashlytics Check")
-                .font(.largeTitle)
-                .fontWeight(.bold)
-
             Text(statusMessage)
                 .font(.subheadline)
                 .foregroundColor(.secondary)
@@ -44,9 +40,37 @@ struct ContentView: View {
             .buttonStyle(.borderedProminent)
             .tint(.red)
 
+            Divider()
+
+            Text("Performance Tests")
+                .font(.headline)
+
+            NavigationLink(destination: NetworkTestView()) {
+                Label("Network Request", systemImage: "network")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.purple)
+
+            NavigationLink(destination: HeavyComputationView()) {
+                Label("Heavy Computation", systemImage: "cpu")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.green)
+
+            NavigationLink(destination: ImageLoadingView()) {
+                Label("Image Loading", systemImage: "photo.on.rectangle")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.cyan)
+
             Spacer()
         }
         .padding(32)
+        .navigationTitle("Crashlytics Check")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func triggerLog() {

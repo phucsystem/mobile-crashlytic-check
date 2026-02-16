@@ -7,6 +7,15 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
+schemes:
+  CrashlyticsCheck:
+    build:
+      targets:
+        CrashlyticsCheck: all
+    run:
+      config: Debug
+    archive:
+      config: Release
 targets:
   CrashlyticsCheck:
     type: application
@@ -21,3 +30,10 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+    postBuildScripts:
+      - script: |
+          "${PODS_ROOT}/FirebaseCrashlytics/upload-symbols" --build-phase --validate -gsp "${SRCROOT}/CrashlyticsCheck/GoogleService-Info.plist"
+          "${PODS_ROOT}/FirebaseCrashlytics/upload-symbols" --build-phase -gsp "${SRCROOT}/CrashlyticsCheck/GoogleService-Info.plist"
+        name: "[Firebase] Upload dSYMs"
+        inputFiles:
+          - "$(SRCROOT)/$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)"
