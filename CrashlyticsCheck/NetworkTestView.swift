@@ -1,5 +1,4 @@
 import SwiftUI
-import FirebasePerformance
 
 struct NetworkTestView: View {
     @State private var statusMessage = "Tap to make a network request"
@@ -64,7 +63,7 @@ struct NetworkTestView: View {
                 }
 
                 responseData = jsonString
-                statusMessage = "Request complete — check Performance tab in Firebase Console"
+                statusMessage = "Request complete — Datadog RUM auto-tracks network resources"
             }
         }
         task.resume()

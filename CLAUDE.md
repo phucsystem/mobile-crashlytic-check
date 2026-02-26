@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Demo iOS SwiftUI app with Firebase Crashlytics integration. Three buttons verify Crashlytics tracking: trigger log, trigger non-fatal error, trigger fatal error.
+Demo iOS SwiftUI app with Datadog integration (RUM, Crash Reporting, Logs). Buttons verify Datadog tracking: trigger log, trigger non-fatal error, trigger fatal error. Performance views test RUM action tracking and auto-instrumented network monitoring.
 
 ## Build & Run
 
@@ -25,20 +25,25 @@ xcodebuild -workspace CrashlyticsCheck.xcworkspace -scheme CrashlyticsCheck -sdk
 ## Project Structure
 
 - `project.yml` — XcodeGen spec that generates `CrashlyticsCheck.xcodeproj`
-- `Podfile` — CocoaPods deps: `FirebaseCrashlytics`, `FirebaseAnalytics`
+- `Podfile` — CocoaPods deps: `DatadogCore`, `DatadogRUM`, `DatadogCrashReporting`, `DatadogLogs`
 - `CrashlyticsCheck/` — App source:
   - `CrashlyticsCheckApp.swift` — SwiftUI @main entry with AppDelegate adapter
-  - `AppDelegate.swift` — `FirebaseApp.configure()` + Crashlytics setup
-  - `ContentView.swift` — UI with three test buttons
+  - `AppDelegate.swift` — Datadog SDK initialization (Core, RUM, CrashReporting, Logs)
+  - `ContentView.swift` — UI with three test buttons (log, non-fatal error, fatal crash)
+  - `NetworkTestView.swift` — Network request test (auto-instrumented by Datadog RUM)
+  - `HeavyComputationView.swift` — CPU-intensive task with RUM custom action tracking
+  - `ImageLoadingView.swift` — Batch image loading with RUM custom action tracking
 
-## Firebase Setup
+## Datadog Setup
 
-- `GoogleService-Info.plist` must be added to `CrashlyticsCheck/` (gitignored — not committed)
-- Firebase initializes in `AppDelegate.application(_:didFinishLaunchingWithOptions:)`
-- dSYM upload build phase needed for symbolicated crash reports in production
+- Site: `.ap1` (Asia-Pacific)
+- Client token and RUM App ID configured in `AppDelegate.swift`
+- SDK initializes in `AppDelegate.application(_:didFinishLaunchingWithOptions:)`
+- dSYM upload for symbolicated crash reports handled via `datadog-ci` in CI/CD (not local builds)
 
 ## Key Behaviors
 
-- Fatal crash reports only appear in Firebase Console after app restart (uploaded on next launch)
-- Non-fatal errors and logs appear within minutes
-- Debug mode: add `-FIRDebugEnabled` as launch argument in Xcode scheme
+- Fatal crash reports appear in Datadog after app restart (uploaded on next launch)
+- Non-fatal errors and logs appear within minutes in RUM Error Tracking / Logs Explorer
+- Network requests auto-tracked by Datadog RUM (no manual instrumentation needed)
+- Custom actions (heavy computation, image loading) tracked via `RUMMonitor.shared().startAction/stopAction`

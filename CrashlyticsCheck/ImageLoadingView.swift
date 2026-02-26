@@ -1,5 +1,5 @@
 import SwiftUI
-import FirebasePerformance
+import DatadogRUM
 
 struct ImageLoadingView: View {
     @State private var statusMessage = "Tap to load images and measure performance"
@@ -51,8 +51,11 @@ struct ImageLoadingView: View {
         loadedImages = []
         statusMessage = "Loading images..."
 
-        let trace = Performance.startTrace(name: "image_batch_load")
-        trace?.setValue(String(imageURLs.count), forAttribute: "image_count")
+        RUMMonitor.shared().startAction(
+            type: .custom,
+            name: "image_batch_load",
+            attributes: ["image_count": String(imageURLs.count)]
+        )
 
         let group = DispatchGroup()
         var images: [Int: UIImage] = [:]
@@ -70,10 +73,14 @@ struct ImageLoadingView: View {
         }
 
         group.notify(queue: .main) {
-            trace?.stop()
+            RUMMonitor.shared().stopAction(
+                type: .custom,
+                name: "image_batch_load",
+                attributes: ["loaded_count": String(images.count)]
+            )
             isLoading = false
             loadedImages = (0..<imageURLs.count).compactMap { images[$0] }
-            statusMessage = "Loaded \(loadedImages.count) images — traces sent to Firebase"
+            statusMessage = "Loaded \(loadedImages.count) images — RUM action tracked in Datadog"
         }
     }
 }

@@ -1,8 +1,8 @@
 import SwiftUI
-import FirebasePerformance
+import DatadogRUM
 
 struct HeavyComputationView: View {
-    @State private var statusMessage = "Tap to run a heavy computation with custom trace"
+    @State private var statusMessage = "Tap to run a heavy computation with RUM action tracking"
     @State private var result = ""
     @State private var isComputing = false
 
@@ -44,8 +44,11 @@ struct HeavyComputationView: View {
         isComputing = true
         statusMessage = "Computing..."
 
-        let trace = Performance.startTrace(name: "heavy_computation")
-        trace?.setValue("1000000", forAttribute: "iterations")
+        RUMMonitor.shared().startAction(
+            type: .custom,
+            name: "heavy_computation",
+            attributes: ["iterations": "1000000"]
+        )
 
         DispatchQueue.global(qos: .userInitiated).async {
             let startTime = CFAbsoluteTimeGetCurrent()
@@ -57,12 +60,16 @@ struct HeavyComputationView: View {
 
             let elapsed = CFAbsoluteTimeGetCurrent() - startTime
 
-            trace?.stop()
+            RUMMonitor.shared().stopAction(
+                type: .custom,
+                name: "heavy_computation",
+                attributes: ["duration_seconds": String(format: "%.3f", elapsed)]
+            )
 
             DispatchQueue.main.async {
                 isComputing = false
                 result = String(format: "Result: %.4f\nTime: %.3f seconds\nIterations: 1,000,000", sum, elapsed)
-                statusMessage = "Custom trace 'heavy_computation' sent — check Firebase Console"
+                statusMessage = "RUM action 'heavy_computation' tracked — check Datadog RUM Explorer"
             }
         }
     }

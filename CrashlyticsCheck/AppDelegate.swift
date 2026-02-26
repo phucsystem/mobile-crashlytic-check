@@ -1,19 +1,35 @@
 import UIKit
-import FirebaseCore
-import FirebaseCrashlytics
-import FirebasePerformance
+import DatadogCore
+import DatadogRUM
+import DatadogCrashReporting
+import DatadogLogs
 
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
-        if Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
-            FirebaseApp.configure()
-            Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(true)
-        } else {
-            print("⚠️ GoogleService-Info.plist not found — Firebase not configured")
-        }
+        Datadog.initialize(
+            with: Datadog.Configuration(
+                clientToken: "pubad00d78327859b3f551ce96fc19d6ae2",
+                env: "dev",
+                site: .ap1,
+                service: "crashlytics-check"
+            ),
+            trackingConsent: .granted
+        )
+
+        RUM.enable(
+            with: RUM.Configuration(
+                applicationID: "12e95616-f93b-4cee-8dc3-0e3cf21542ac",
+                sessionSampleRate: 100
+            )
+        )
+
+        CrashReporting.enable()
+
+        Logs.enable()
+
         return true
     }
 }

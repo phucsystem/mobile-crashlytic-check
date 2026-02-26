@@ -1,13 +1,10 @@
 import SwiftUI
-import FirebaseCore
-import FirebaseCrashlytics
+import DatadogLogs
+import DatadogRUM
 
 struct ContentView: View {
-    @State private var statusMessage = "Ready to test Crashlytics"
-
-    private var isFirebaseConfigured: Bool {
-        FirebaseApp.app() != nil
-    }
+    @State private var statusMessage = "Ready to test Datadog"
+    @State private var logger: LoggerProtocol?
 
     var body: some View {
         VStack(spacing: 24) {
@@ -71,29 +68,35 @@ struct ContentView: View {
         .padding(32)
         .navigationTitle("Crashlytics Check")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            logger = Logger.create(
+                with: Logger.Configuration(
+                    service: "crashlytics-check",
+                    name: "AppLogger",
+                    networkInfoEnabled: true,
+                    remoteSampleRate: 100
+                )
+            )
+        }
     }
 
     private func triggerLog() {
-        guard isFirebaseConfigured else {
-            statusMessage = "Firebase not configured — add GoogleService-Info.plist"
-            return
-        }
         let message = "Test log at \(Date())"
-        Crashlytics.crashlytics().log(message)
+        logger?.info(message)
         statusMessage = "Log sent: \(message)"
     }
 
     private func triggerNonFatalError() {
-        guard isFirebaseConfigured else {
-            statusMessage = "Firebase not configured — add GoogleService-Info.plist"
-            return
-        }
         let error = NSError(
             domain: "com.demo.crashlyticscheck",
             code: 42,
             userInfo: [NSLocalizedDescriptionKey: "Test non-fatal error at \(Date())"]
         )
-        Crashlytics.crashlytics().record(error: error)
+        RUMMonitor.shared().addError(
+            error: error,
+            source: .custom,
+            attributes: ["test": "non-fatal"]
+        )
         statusMessage = "Non-fatal error recorded (code 42)"
     }
 

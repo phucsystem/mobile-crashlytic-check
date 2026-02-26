@@ -3,9 +3,10 @@ platform :ios, '16.0'
 target 'CrashlyticsCheck' do
   use_frameworks!
 
-  pod 'FirebaseCrashlytics'
-  pod 'FirebaseAnalytics'
-  pod 'FirebasePerformance'
+  pod 'DatadogCore'
+  pod 'DatadogRUM'
+  pod 'DatadogCrashReporting'
+  pod 'DatadogLogs'
 end
 
 post_install do |installer|
